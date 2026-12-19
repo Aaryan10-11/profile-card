@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aaryan Nagrale — Software Engineer (AI).">
+  <meta name="theme-color" content="#f7f5f4">
+  <title>Aaryan Nagrale — Software Engineer (AI)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f2efee;
+      --card: #fffefd;
+      --surface: #fbf8f7;
+      --ink: #211b1e;
+      --muted: #6e6267;
+      --accent: #bd185b;
+      --accent-hover: #9f104b;
+      --accent-soft: #f9eaf0;
+      --border: #e8dfe2;
+      --shadow: 0 18px 48px rgba(42, 19, 29, .08);
+      --radius: 14px;
+      --body-font: "DM Sans", Arial, sans-serif;
+      --display-font: "Barlow Condensed", Impact, sans-serif;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #100a10;
+      --card: #1b111a;
+      --surface: #211620;
+      --ink: #f8f1f5;
+      --muted: #c5b5bf;
+      --accent: #f05a98;
+      --accent-hover: #ff80b1;
+      --accent-soft: #321b29;
+      --border: #3b2a36;
+      --shadow: 0 18px 48px rgba(0, 0, 0, .28);
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; scroll-behavior: smooth; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      padding: clamp(16px, 3vw, 36px);
+      display: grid;
+      place-items: center;
+      background: var(--page);
+      color: var(--ink);
+      font: 16px/1.55 var(--body-font);
+      transition: background-color .2s ease, color .2s ease;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+    .skip-link {
+      position: fixed;
+      z-index: 10;
+      top: 12px;
+      left: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: white;
+      transform: translateY(-160%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .profile-card {
+      width: min(100%, 960px);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    .profile-header {
+      position: relative;
+      padding: clamp(28px, 5vw, 52px);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .theme-toggle {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color .18s ease, color .18s ease, transform .18s ease;
+    }
+    .theme-toggle:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-1px); }
+    .theme-toggle svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .theme-toggle .sun { display: none; }
+    html[data-theme="dark"] .theme-toggle .moon { display: none; }
+    html[data-theme="dark"] .theme-toggle .sun { display: block; }
+    .profile-name {
+      max-width: 9ch;
+      margin: 0;
+      padding-right: 52px;
+      font: 800 clamp(58px, 9vw, 104px)/.82 var(--display-font);
+      letter-spacing: .005em;
+      text-transform: uppercase;
+      text-wrap: balance;
+    }
+    .profile-role {
+      margin: 22px 0 0;
+      font-size: clamp(19px, 2.4vw, 23px);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .profile-summary {
+      max-width: 48ch;
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .button {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      font: 700 14px/1.2 var(--body-font);
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .18s ease, background-color .18s ease, color .18s ease, border-color .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button:active { transform: translateY(0); }
+    .button--filled { background: var(--accent); color: #fff; }
+    .button--filled:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .button--outlined { background: transparent; color: var(--accent); }
+    .button--outlined:hover { background: var(--accent-soft); }
+    .profile-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 22px; }
+    .profile-links a, .text-link, .footer-link {
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 700;
+      text-underline-offset: 3px;
+      transition: color .18s ease;
+    }
+    .profile-links a:hover, .text-link:hover, .footer-link:hover { color: var(--accent-hover); }
+    .copy-fallback {
+      display: inline-block;
+      max-width: 100%;
+      margin: 12px 0 0;
+      padding: 8px 10px;
+      overflow-wrap: anywhere;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--card);
+      color: var(--ink);
+      user-select: text;
+    }
+    [hidden] { display: none !important; }
+    .profile-content { display: grid; grid-template-columns: 1fr; }
+    .section { padding: 26px clamp(24px, 5vw, 52px); }
+    .section + .section { border-top: 1px solid var(--border); }
+    .section-title {
+      margin: 0 0 16px;
+      font-size: clamp(24px, 3vw, 28px);
+      font-weight: 700;
+      letter-spacing: -.035em;
+      line-height: 1.2;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .skill-tag {
+      padding: 8px 13px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--accent-soft);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .project-card {
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    .project-card h3 { margin: 0; font-size: 18px; line-height: 1.35; }
+    .project-card p { max-width: 70ch; margin: 9px 0 13px; color: var(--muted); }
+    .achievement-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .achievement-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 16px;
+      padding: 15px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    .achievement-name, .achievement-rank { margin: 0; }
+    .achievement-name { min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+    .achievement-rank { color: var(--accent); font-weight: 700; text-align: right; }
+    .profile-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px clamp(24px, 5vw, 52px);
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .status { min-height: 1.4em; margin: 8px 0 0; color: var(--accent); font-size: 14px; font-weight: 700; }
+    @media (max-width: 600px) {
+      body { padding: 12px; place-items: start center; }
+      .profile-header { padding: 28px 22px 24px; }
+      .theme-toggle { top: 16px; right: 16px; }
+      .profile-name { font-size: clamp(54px, 16vw, 76px); padding-right: 42px; }
+      .profile-role { margin-top: 19px; }
+      .profile-links { gap: 8px 16px; }
+      .section { padding: 23px 22px; }
+      .achievement-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+      .achievement-rank { text-align: left; }
+      .profile-footer { align-items: flex-start; flex-direction: column; padding-inline: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <article class="profile-card" aria-labelledby="profile-name">
+    <header class="profile-header">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.1A8.5 8.5 0 0 1 8.9 3.6 8.5 8.5 0 1 0 20.4 15.1Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <h1 class="profile-name" id="profile-name">Aaryan Nagrale</h1>
+      <p class="profile-role">Software Engineer (AI)</p>
+      <p class="profile-summary">I build AI agents and the backends that run them.</p>
+      <div class="actions">
+        <a class="button button--filled" href="#project">View Project</a>
+        <button class="button button--outlined" id="copy-email" type="button">Copy email</button>
+      </div>
+      <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+      <p class="copy-fallback" id="copy-fallback" hidden>nagraleaaryan85@gmail.com</p>
+      <nav class="profile-links" aria-label="Profile links">
+        <a href="https://github.com/Aaryan10-11" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/aaryan-nagrale-2206b7245" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://aaryxn.site" target="_blank" rel="noopener noreferrer">Portfolio</a>
+      </nav>
+    </header>
+
+    <main class="profile-content" id="main-content">
+      <section class="section" aria-labelledby="skills-heading">
+        <h2 class="section-title" id="skills-heading">Skills</h2>
+        <ul class="skill-tags">
+          <li class="skill-tag">Python</li>
+          <li class="skill-tag">LLM Development</li>
+          <li class="skill-tag">Agentic AI</li>
+        </ul>
+      </section>
+
+      <section class="section" id="project" aria-labelledby="project-heading">
+        <h2 class="section-title" id="project-heading">Featured project</h2>
+        <article class="project-card">
+          <h3>AI-powered autonomous cybersecurity agent</h3>
+          <p>An autonomous penetration-testing agent that takes natural-language queries, plans tasks using LLMs and RAG, and asks for human approval during the process.</p>
+          <a class="text-link" href="https://www.aaryxn.site/projects/cybersecurity-agent" target="_blank" rel="noopener noreferrer">View Project</a>
+        </article>
+      </section>
+
+      <section class="section" aria-labelledby="achievements-heading">
+        <h2 class="section-title" id="achievements-heading">Achievements</h2>
+        <ul class="achievement-list">
+          <li class="achievement-row">
+            <p class="achievement-name">Smart India Hackathon 2025 (National Final)</p>
+            <p class="achievement-rank">Runner-up (2nd Rank)</p>
+          </li>
+          <li class="achievement-row">
+            <p class="achievement-name">AICTE IDE Bootcamp, Idea Pitching Competition</p>
+            <p class="achievement-rank">Runner-up (2nd Rank)</p>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="profile-footer">
+      <span>Get in touch</span>
+      <a class="footer-link" href="mailto:nagraleaaryan85@gmail.com">Send email</a>
+    </footer>
+  </article>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggle = document.getElementById('theme-toggle');
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+      const copyButton = document.getElementById('copy-email');
+      const copyStatus = document.getElementById('copy-status');
+      const copyFallback = document.getElementById('copy-fallback');
+      const email = 'nagraleaaryan85@gmail.com';
+      let statusTimer;
+
+      function applyTheme(theme) {
+        root.dataset.theme = theme;
+        const dark = theme === 'dark';
+        toggle.setAttribute('aria-pressed', String(dark));
+        toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+        toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        themeColor.content = dark ? '#100a10' : '#f2efee';
+      }
+
+      try {
+        const saved = localStorage.getItem('profile-theme');
+        if (saved === 'light' || saved === 'dark') applyTheme(saved);
+      } catch (_) {}
+
+      toggle.addEventListener('click', function () {
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try { localStorage.setItem('profile-theme', next); } catch (_) {}
+      });
+
+      copyButton.addEventListener('click', async function () {
+        copyStatus.textContent = '';
+        copyFallback.hidden = true;
+        window.clearTimeout(statusTimer);
+        try {
+          if (!navigator.clipboard || !window.isSecureContext) throw new Error('Clipboard unavailable');
+          await navigator.clipboard.writeText(email);
+          copyStatus.textContent = 'Copied!';
+          statusTimer = window.setTimeout(function () { copyStatus.textContent = ''; }, 2000);
+        } catch (_) {
+          copyFallback.hidden = false;
+          copyFallback.textContent = email;
+          copyFallback.setAttribute('tabindex', '0');
+          copyFallback.focus();
+        }
+      });
+    }());
+  </script>
+</body>
+</html>
