@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e2dccf">
+  <meta name="description" content="Personal profile of Aaryan Nagrale, Software Engineer (AI).">
+  <title>Aaryan Nagrale — Software Engineer (AI)</title>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=erode@400,401,500,600&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #e2dccf;
+      --surface: #d6cfc1;
+      --ink: #2a1110;
+      --muted: #624b46;
+      --accent: #245e70;
+      --accent-ink: #ffffff;
+      --field: #bd1d2b;
+      --field-ink: #ffffff;
+      --field-deep: #301716;
+      --field-deep-ink: #f5f0e7;
+      --margin: clamp(1rem, 2.2vw, 2rem);
+      --gutter: clamp(0.85rem, 1.7vw, 1.6rem);
+      --step-small: clamp(0.875rem, 0.83rem + 0.1vw, 0.95rem);
+      --step-body: clamp(1rem, 0.95rem + 0.3vw, 1.15rem);
+      --step-lead: clamp(1.35rem, 1.1rem + 0.9vw, 1.9rem);
+      --step-head: clamp(2.45rem, 1.5rem + 4.4vw, 5.5rem);
+      --display: clamp(3.2rem, 11.4vw, 13.2rem);
+      --font: Erode, Iowan Old Style, Palatino Linotype, Book Antiqua, Palatino, Georgia, serif;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #172326;
+      --surface: #243437;
+      --ink: #eef0e7;
+      --muted: #ced4ca;
+      --accent: #8ecad5;
+      --accent-ink: #142326;
+      --field: #0d5864;
+      --field-ink: #f1f4ec;
+      --field-deep: #0e1719;
+      --field-deep-ink: #eef0e7;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: var(--step-body);
+      font-kerning: normal;
+      line-height: 1.5;
+      text-rendering: optimizeLegibility;
+      transition: background-color 240ms ease, color 240ms ease;
+    }
+
+    button, a { font: inherit; }
+
+    a { color: inherit; }
+
+    ::selection { background: var(--accent); color: var(--accent-ink); }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .page-margin { padding-inline: var(--margin); }
+
+    .hero {
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding-top: var(--margin);
+      padding-bottom: var(--margin);
+      overflow: clip;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: start;
+      justify-content: flex-end;
+    }
+
+    .theme-toggle {
+      appearance: none;
+      border: 0;
+      min-height: 44px;
+      padding: 0.65rem 0.9rem;
+      background: var(--ink);
+      color: var(--bg);
+      cursor: pointer;
+      transition: transform 160ms ease, background-color 240ms ease, color 240ms ease;
+    }
+
+    .theme-toggle:hover { transform: translateY(-2px); }
+    .theme-toggle:active { transform: translateY(1px); }
+
+    .hero-main {
+      display: grid;
+      align-content: center;
+      gap: clamp(1.5rem, 4vw, 4.5rem);
+      padding-block: 2rem;
+    }
+
+    .name {
+      max-width: 100%;
+      margin: 0;
+      color: var(--ink);
+      font-size: var(--display);
+      font-weight: 500;
+      letter-spacing: -0.06em;
+      line-height: 0.86;
+      white-space: nowrap;
+      transform-origin: left center;
+      will-change: transform;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--gutter);
+      align-items: end;
+    }
+
+    .role {
+      max-width: 17ch;
+      margin: 0;
+      color: var(--ink);
+      font-size: var(--step-lead);
+      line-height: 1.15;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.55rem 1.2rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: clamp(1.55rem, 3.7vw, 4.1rem);
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      line-height: 0.96;
+      text-align: right;
+    }
+
+    .skills li { white-space: nowrap; }
+
+    .skills li::after {
+      content: "·";
+      display: inline-block;
+      margin-left: 0.55rem;
+      color: var(--accent);
+    }
+
+    .skills li:last-child::after { display: none; }
+
+    .hero-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      color: var(--muted);
+      font-size: var(--step-small);
+    }
+
+    .hero-bottom p { margin: 0; }
+
+    .project {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--gutter);
+      padding-block: clamp(5.5rem, 13vw, 12rem);
+      background: var(--field);
+      color: var(--field-ink);
+    }
+
+    .project-heading {
+      grid-column: span 5;
+      margin: 0;
+      font-size: var(--step-head);
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      line-height: 0.94;
+      text-wrap: balance;
+    }
+
+    .project-content {
+      grid-column: 7 / -1;
+      display: grid;
+      align-content: start;
+      gap: clamp(1.5rem, 3vw, 3rem);
+      padding-top: 0.45rem;
+    }
+
+    .project-title {
+      margin: 0;
+      max-width: 18ch;
+      font-size: clamp(1.7rem, 3.6vw, 4.2rem);
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      text-wrap: balance;
+    }
+
+    .project-visuals {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--gutter);
+      margin-top: clamp(1.5rem, 4vw, 4rem);
+    }
+
+    .project-visuals img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      filter: grayscale(1) contrast(1.05);
+    }
+
+    @keyframes photo-drift {
+      from { transform: scale(1); }
+      to { transform: scale(1.035); }
+    }
+
+    .project-visuals img {
+      animation: photo-drift 8s ease-in-out infinite alternate;
+    }
+
+    .project-visuals img:nth-child(2) { animation-delay: -2s; }
+    .project-visuals img:nth-child(3) { animation-delay: -4s; }
+    .project-visuals img:nth-child(4) { animation-delay: -6s; }
+
+    .project-description {
+      max-width: 47ch;
+      margin: 0;
+      font-size: var(--step-body);
+      line-height: 1.55;
+    }
+
+    .project-link {
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0.7rem 1rem;
+      background: var(--field-ink);
+      color: var(--field);
+      font-size: var(--step-body);
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 160ms ease, background-color 160ms ease, color 160ms ease;
+    }
+
+    .project-link:hover { transform: translateY(-3px); background: var(--accent); color: var(--accent-ink); }
+    .project-link:active { transform: translateY(1px); }
+
+    .achievements {
+      padding-block: clamp(5rem, 11vw, 10rem);
+      background: var(--surface);
+    }
+
+    .achievements-heading {
+      max-width: 9ch;
+      margin: 0 0 clamp(2.5rem, 6vw, 5rem);
+      font-size: var(--step-head);
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      line-height: 0.94;
+      text-wrap: balance;
+    }
+
+    .achievements-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: var(--step-body);
+    }
+
+    .achievements-table caption { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+    .achievements-table td {
+      padding: 1.35rem 1rem;
+      vertical-align: top;
+    }
+
+    .achievements-table tr:nth-child(even) { background: var(--bg); }
+
+    .achievement-rank {
+      width: 32%;
+      padding-left: 0 !important;
+      font-weight: 600;
+    }
+
+    .achievement-name {
+      width: 68%;
+      padding-right: 0 !important;
+      color: var(--ink);
+    }
+
+    .footer {
+      padding-top: clamp(5rem, 10vw, 10rem);
+      padding-bottom: var(--margin);
+      background: var(--field-deep);
+      color: var(--field-deep-ink);
+      overflow: clip;
+    }
+
+    .footer p {
+      margin: 0 0 clamp(1.5rem, 4vw, 3.5rem);
+      font-size: var(--step-lead);
+      line-height: 1.2;
+    }
+
+    .footer-name {
+      margin: 0;
+      font-size: clamp(3.1rem, 11.2vw, 13rem);
+      font-weight: 500;
+      letter-spacing: -0.06em;
+      line-height: 0.86;
+      white-space: nowrap;
+    }
+
+    .reveal { opacity: 1; transform: none; }
+
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 560ms ease, transform 560ms ease;
+    }
+
+    .js .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .js .delay-one { transition-delay: 75ms; }
+    .js .delay-two { transition-delay: 150ms; }
+
+    @media (max-width: 720px) {
+      .hero { min-height: 100svh; }
+
+      .hero-main {
+        align-content: start;
+        padding-top: clamp(3rem, 13svh, 7rem);
+      }
+
+      .name {
+        font-size: clamp(2.6rem, 12.4vw, 5.4rem);
+        letter-spacing: -0.07em;
+      }
+
+      .profile-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+
+      .role { font-size: clamp(1.35rem, 6vw, 1.8rem); }
+
+      .skills {
+        justify-content: flex-start;
+        font-size: clamp(2rem, 10vw, 3.25rem);
+        line-height: 0.9;
+        text-align: left;
+      }
+
+      .skills li { flex-basis: 100%; }
+      .skills li::after { display: none; }
+
+      .hero-bottom { align-items: end; }
+
+      .project { grid-template-columns: 1fr; gap: 2.5rem; }
+      .project-heading, .project-content { grid-column: 1; }
+      .project-content { padding-top: 0; }
+      .project-visuals { grid-column: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
+
+      .achievements-table, .achievements-table tbody, .achievements-table tr, .achievements-table td { display: block; width: 100%; }
+      .achievements-table tr { padding: 1.25rem 0; }
+      .achievements-table td { padding: 0; }
+      .achievements-table tr:nth-child(even) { padding-inline: 1rem; }
+      .achievement-rank { margin-bottom: 0.35rem; }
+
+      .footer-name { font-size: clamp(3rem, 12.3vw, 5.5rem); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero page-margin" aria-labelledby="profile-name">
+      <div class="hero-top">
+        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">Dark mode</button>
+      </div>
+
+      <div class="hero-main">
+        <h1 class="name" id="profile-name">Aaryan Nagrale<span class="sr-only">, Software Engineer (AI)</span></h1>
+        <div class="profile-grid">
+          <p class="role reveal">Software Engineer (AI)</p>
+          <ul class="skills" aria-label="Technical skills">
+            <li class="reveal delay-one">Python</li>
+            <li class="reveal delay-two">LLM Development</li>
+            <li class="reveal">Agentic AI</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hero-bottom" aria-hidden="true">
+        <p>Personal profile</p>
+        <p>AI engineering</p>
+      </div>
+    </section>
+
+    <section class="project page-margin" aria-labelledby="project-heading">
+      <h2 class="project-heading reveal" id="project-heading">Featured project</h2>
+      <div class="project-content">
+        <p class="project-title reveal delay-one">AI powered autonomous cybersecurity agent</p>
+        <p class="project-description reveal delay-one">An autonomous penetration-testing agent that takes natural-language queries, plans tasks using LLMs and RAG, and asks for human approval during the process.</p>
+        <a class="project-link reveal delay-two" href="https://www.aaryxn.site/projects/cybersecurity-agent" target="_blank" rel="noopener noreferrer">View Project</a>
+      </div>
+      <div class="project-visuals" aria-label="Decorative architectural imagery">
+        <img src="https://picsum.photos/id/620/900/675?grayscale" alt="" width="900" height="675" loading="lazy">
+        <img src="https://picsum.photos/id/887/900/675?grayscale" alt="" width="900" height="675" loading="lazy">
+        <img src="https://picsum.photos/id/942/900/675?grayscale" alt="" width="900" height="675" loading="lazy">
+        <img src="https://picsum.photos/id/618/900/675?grayscale" alt="" width="900" height="675" loading="lazy">
+      </div>
+    </section>
+
+    <section class="achievements page-margin" aria-labelledby="achievements-heading">
+      <h2 class="achievements-heading reveal" id="achievements-heading">Achievements</h2>
+      <table class="achievements-table reveal delay-one">
+        <caption>Achievement highlights</caption>
+        <tbody>
+          <tr>
+            <td class="achievement-rank">Runner-up (2nd Rank)</td>
+            <td class="achievement-name">Smart India Hackathon 2025 Finalist</td>
+          </tr>
+          <tr>
+            <td class="achievement-rank">Runner-up (2nd Rank)</td>
+            <td class="achievement-name">IDE BootCamp 2025</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="footer page-margin">
+    <p class="reveal">Software Engineer (AI)</p>
+    <div class="footer-name reveal delay-one" aria-label="Aaryan Nagrale">Aaryan Nagrale</div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var toggle = document.querySelector('.theme-toggle');
+      var themeMeta = document.querySelector('meta[name="theme-color"]');
+      var name = document.querySelector('.name');
+      var storedTheme;
+
+      try { storedTheme = localStorage.getItem('profile-theme'); } catch (error) { storedTheme = null; }
+
+      function setTheme(theme) {
+        var isDark = theme === 'dark';
+        root.dataset.theme = theme;
+        toggle.textContent = isDark ? 'Light mode' : 'Dark mode';
+        toggle.setAttribute('aria-pressed', String(isDark));
+        toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        themeMeta.setAttribute('content', isDark ? '#172326' : '#e2dccf');
+        try { localStorage.setItem('profile-theme', theme); } catch (error) { /* Theme still works without storage. */ }
+      }
+
+      setTheme(storedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+
+      toggle.addEventListener('click', function () {
+        setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+      });
+
+      root.classList.add('js');
+      var revealItems = document.querySelectorAll('.reveal');
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        revealItems.forEach(function (item) { item.classList.add('is-visible'); });
+      } else {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.16 });
+
+        revealItems.forEach(function (item) { observer.observe(item); });
+      }
+
+      if (!reduceMotion) {
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+          if (ticking) return;
+          window.requestAnimationFrame(function () {
+            var progress = Math.min(window.scrollY / Math.max(window.innerHeight, 1), 1);
+            name.style.transform = 'scale(' + (1 - progress * 0.045) + ')';
+            ticking = false;
+          });
+          ticking = true;
+        }, { passive: true });
+      }
+    }());
+  </script>
+</body>
+</html>
